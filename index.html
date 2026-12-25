@@ -239,7 +239,7 @@
         .btn-delete { background: var(--danger-dim); color: var(--danger); border: 1px solid rgba(255,71,87,0.25); }
 
         /* SQUARE CHECKBOX */
-     .sq-checkbox {
+        .sq-checkbox {
             appearance: none; width: 22px; height: 22px; background: var(--bg-input);
             border: 2px solid rgba(255,255,255,0.25); border-radius: 6px; cursor: pointer;
             position: relative; transition: 0.2s; outline: none; flex-shrink: 0;
@@ -498,7 +498,8 @@
     </style>
 </head>
 <body dir="ltr">
-     <!-- DYNAMIC ISLAND -->
+
+    <!-- DYNAMIC ISLAND -->
     <div id="dynamic-island"><i id="di-icon" class="fas fa-check-circle"></i> <span id="di-msg"></span></div>
 
     <!-- FIREBASE LOGIN SCREEN -->
@@ -703,7 +704,7 @@
                                         <span id="pv-name" contenteditable="true" onkeyup="updateFromPreview('pv-name', 'cfg-name')">D4RK Official</span>
                                         <span class="nova-verified-icon"><i class="fas fa-check"></i></span>
                                     </div>
-                                    <div id="pv-handle" contenteditable="true" onkeyup="updateFromPreview('pv-handle', 'cfg-handle')">@dp_mods • Verified Modder</div>
+                                    <div id="pv-handle" contenteditable="true" onkeyup="updateFromPreview('pv-handle', 'cfg-handle')">@d4rk_system • Verified</div>
                                 </div>
                             </div>
 
@@ -771,7 +772,8 @@
                         <input type="checkbox" class="sq-checkbox" id="cfg-cancelable">
                     </div>
                 </div>
-                  <!-- Profile & Media Assets Card -->
+
+                <!-- Profile & Media Assets Card -->
                 <div class="ios-card">
                     <h3 style="margin-bottom: 14px; color:#a5b4fc; font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; display:flex; align-items:center; gap:8px;">
                         <i class="fas fa-photo-film"></i> Profile & Media Assets
@@ -790,7 +792,7 @@
 
                     <div class="input-group">
                         <label>HANDLE / SUBTITLE (handle)</label>
-                        <input type="text" id="cfg-handle" oninput="syncToPreview()" placeholder="@dp_mods • Verified Modder">
+                        <input type="text" id="cfg-handle" oninput="syncToPreview()" placeholder="@d4rk_system • Verified">
                     </div>
 
                     <div class="input-group">
@@ -833,7 +835,7 @@
                         </div>
                         <div class="input-group" style="margin-bottom:6px;">
                             <label>GET KEY URL (get_key_url)</label>
-                            <input type="text" id="cfg-get-key-url" placeholder="https://t.me/DP_Mods">
+                            <input type="text" id="cfg-get-key-url" placeholder="https://t.me/">
                         </div>
                     </div>
                 </div>
@@ -996,7 +998,7 @@
             <h2 style="color:#a5b4fc; font-size:1.25rem; font-weight:900; text-align:center; margin-bottom:18px; text-transform:uppercase;">MANAGE KEY</h2>
             
             <div class="input-group">
-                 <label>KEY ID</label>
+                <label>KEY ID</label>
                 <input type="text" id="edit-key-id" readonly style="opacity:0.65; font-family:'JetBrains Mono', monospace; height:46px;">
             </div>
 
@@ -1127,8 +1129,8 @@
                 cta_welcome_text: "SLIDE TO CONTINUE",
                 dialog_mode: "login",
                 get_key_text: "GET KEY",
-                get_key_url: "https://t.me/DP_Mods",
-                handle: "@dp_mods • Verified Modder",
+                get_key_url: "https://t.me/",
+                handle: "@d4rk_system • Verified",
                 hwid_show: false,
                 key_hint: "Enter License Key...",
                 name: "D4RK Official",
@@ -1178,7 +1180,8 @@
 
             renderSavedUrls();
         };
-         /* --- ADVANCE CLIENT DETAILS TOGGLE HELPER --- */
+
+        /* --- ADVANCE CLIENT DETAILS TOGGLE HELPER --- */
         function toggleAdvanceSection(mode, forceState = null) {
             const chk = document.getElementById(mode === 'gen' ? 'chk-adv-gen' : 'chk-adv-edit');
             const box = document.getElementById(mode === 'gen' ? 'adv-box-gen' : 'adv-box-edit');
@@ -1495,8 +1498,9 @@
             } catch (e) {
                 return false;
             }
-                }
-                async function patchNode(nodePath, patchObj) {
+        }
+
+        async function patchNode(nodePath, patchObj) {
             if (!DB_URL) return true;
             const cleanPath = nodePath.replace(/^\/+/, '');
             const target = buildFirebaseUrl(cleanPath);
@@ -1682,7 +1686,7 @@
             const hwidShow = document.getElementById('cfg-hwid-show').checked;
             
             const name = document.getElementById('cfg-name').value || "D4RK Official";
-            const handle = document.getElementById('cfg-handle').value || "@dp_mods • Verified Modder";
+            const handle = document.getElementById('cfg-handle').value || "@d4rk_system • Verified";
             const verTag = document.getElementById('cfg-version-tag').value || "D4RK ✧";
             const avatarUrl = document.getElementById('cfg-avatar-url').value.trim();
             const videoUrl = document.getElementById('cfg-video-url').value.trim();
@@ -1750,7 +1754,7 @@
 
             document.getElementById('cfg-name').value = fc.name || "D4RK Official";
             document.getElementById('cfg-version-tag').value = fc.version_tag || "D4RK ✧";
-            document.getElementById('cfg-handle').value = fc.handle || "@dp_mods • Verified Modder";
+            document.getElementById('cfg-handle').value = fc.handle || "@d4rk_system • Verified";
             document.getElementById('cfg-avatar-url').value = fc.avatar_url || "https://images.hdqwalls.com/download/akaza-the-blue-eyed-demon-warrior-rj-3840x2400.jpg";
             document.getElementById('cfg-video-url').value = fc.bg_video_url || "https://assets.mixkit.co/videos/preview/mixkit-abstract-green-fluid-waves-background-41547-large.mp4";
 
@@ -1758,7 +1762,7 @@
             document.getElementById('cfg-btn-copy').value = fc.btn_copy || "COPY ID";
             document.getElementById('cfg-btn-paste').value = fc.btn_paste || "PASTE KEY";
             document.getElementById('cfg-get-key-text').value = fc.get_key_text || "GET KEY";
-            document.getElementById('cfg-get-key-url').value = fc.get_key_url || "https://t.me/DP_Mods";
+            document.getElementById('cfg-get-key-url').value = fc.get_key_url || "https://t.me/";
 
             document.getElementById('cfg-cta-login').value = fc.cta_login_text || "SLIDE TO UNLOCK";
             document.getElementById('cfg-cta-welcome').value = fc.cta_welcome_text || "SLIDE TO CONTINUE";
@@ -1912,7 +1916,7 @@
             showIsland("Key(s) Generated!", "success", "fa-key");
             
             closeModals(); 
-                      renderAll();
+            renderAll();
         }
 
         function addDeviceInputToEdit(hwid = "") {
@@ -2005,7 +2009,7 @@
             renderAll();
             showIsland("Key Updated!", "success", "fa-pen");
         }
-        
+
         /* --- GUARANTEED KEY DELETE & UNBIND --- */
         function deleteKey(keyId, event) {
             if (event) event.stopPropagation();
@@ -2295,7 +2299,8 @@
             }
 
             list.innerHTML = htmlBuffer;
-              if (filtered.length > visibleKeysCount) {
+
+            if (filtered.length > visibleKeysCount) {
                 const remaining = filtered.length - visibleKeysCount;
                 loadMoreBox.innerHTML = `
                     <button class="load-more-btn" onclick="loadMoreKeys()">
