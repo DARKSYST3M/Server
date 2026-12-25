@@ -1803,8 +1803,12 @@
                 version_tag: document.getElementById('cfg-version-tag').value.trim()
             };
 
+            const ok = await patchNode('free_card', newFreeCard);
+            if (!ok) {
+                showIsland("Gagal simpan config ke Firebase. Cek koneksi/login admin.", "error");
+                return;
+            }
             DB.free_card = newFreeCard;
-            await patchNode('free_card', newFreeCard);
             showIsland("DS-PANEL UI Config Saved!", "success", "fa-check");
         }
 
