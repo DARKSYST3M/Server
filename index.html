@@ -515,6 +515,18 @@
                     <input type="text" id="auth-url" placeholder="https://your-db-default-rtdb.firebaseio.com" autocomplete="off" spellcheck="false">
                 </div>
                 <div class="input-group">
+                    <label>Web API Key (Project Settings)</label>
+                    <input type="text" id="auth-apikey" placeholder="AIza..." autocomplete="off" spellcheck="false">
+                </div>
+                <div class="input-group">
+                    <label>Admin Email</label>
+                    <input type="email" id="auth-email" placeholder="admin@email.com" autocomplete="username" spellcheck="false">
+                </div>
+                <div class="input-group">
+                    <label>Admin Password</label>
+                    <input type="password" id="auth-password" placeholder="Password akun admin" autocomplete="current-password">
+                </div>
+                <div class="input-group" style="display:none">
                     <label>Database Secret / Token (Optional if Public)</label>
                     <input type="password" id="auth-secret" placeholder="Paste Secret Token (or leave empty)" autocomplete="off">
                 </div>
@@ -1160,6 +1172,11 @@
             
             if (lastUrl) document.getElementById('auth-url').value = lastUrl;
             if (lastSecret) document.getElementById('auth-secret').value = lastSecret;
+            try {
+                const meta = JSON.parse(getStorage('ds_auth_meta', '{}')) || {};
+                if (meta.apiKey) document.getElementById('auth-apikey').value = meta.apiKey;
+                if (meta.email) document.getElementById('auth-email').value = meta.email;
+            } catch (e) {}
 
             renderSavedUrls();
         };
@@ -1306,6 +1323,45 @@
             }
 
             btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> CONNECTING...`;
+
+            const apiKey = document.getElementById('auth-apikey').value.trim();
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-password').value;
+            if (apiKey && email && password) {
+                try {
+                    const authRes = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(apiKey)}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password, returnSecureToken: true })
+                    });
+                    const authData = await authRes.json().catch(() => ({}));
+                    if (!authRes.ok || !authData.idToken) {
+                        throw new Error(authData?.error?.message || 'Login admin gagal');
+                    }
+                    DB_SECRET = authData.idToken;
+                    window.__dsRefresh = { apiKey, refreshToken: authData.refreshToken };
+                    clearInterval(window.__dsRefreshTimer);
+                    window.__dsRefreshTimer = setInterval(async () => {
+                        try {
+                            const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${encodeURIComponent(window.__dsRefresh.apiKey)}`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                                body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(window.__dsRefresh.refreshToken)}`
+                            });
+                            const d = await r.json().catch(() => ({}));
+                            if (r.ok && d.id_token) {
+                                DB_SECRET = d.id_token;
+                                window.__dsRefresh.refreshToken = d.refresh_token || window.__dsRefresh.refreshToken;
+                            }
+                        } catch (e) {}
+                    }, 50 * 60 * 1000);
+                    setStorage('ds_auth_meta', JSON.stringify({ apiKey, email }));
+                } catch (e) {
+                    btn.innerHTML = "CONNECT DS-PANEL";
+                    showIsland(e.message || "Login admin gagal", "error");
+                    return;
+                }
+            }
 
             try {
                 let res = await fetch(`${DB_URL}/.json${DB_SECRET ? `?auth=${DB_SECRET}` : ''}`);
